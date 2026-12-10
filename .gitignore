@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Angular
+.angular/
+dist/
+coverage/
+
+# Environment
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log

@@ -1,0 +1,103 @@
+<h2>Liste des produits</h2>
+<div class="search-box">
+  <input
+    type="text"
+    placeholder="Rechercher un produit..."
+    [(ngModel)]="searchText"
+  >
+</div>
+
+@if (loading) {
+  <p>Chargement des produits...</p>
+}
+
+@if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+}
+
+@if (!loading && products.length === 0 && !errorMessage) {
+  <p>Aucun produit disponible.</p>
+}
+
+@if (products.length > 0) {
+  <div class="products-container">
+
+    @for (product of ((products | productFilter: searchText) | productSort: sortOrder); track product.id) {
+
+      <app-product-card
+        [product]="product"
+        (edit)="editProduct($event)"
+        (delete)="deleteProduct($event)"
+      ></app-product-card>
+
+    }
+
+  </div>
+}
+
+
+@if (selectedProduct) {
+  <div class="edit-form">
+    <h2>Modifier un produit</h2>
+
+    <label>Nom du produit :</label>
+    <input type="text" [(ngModel)]="selectedProduct.name">
+
+    <label>Description :</label>
+    <input type="text" [(ngModel)]="selectedProduct.description">
+
+    <label>Prix :</label>
+    <input type="number" [(ngModel)]="selectedProduct.price">
+
+    <label>Quantité :</label>
+    <input type="number" [(ngModel)]="selectedProduct.quantity">
+
+    <button (click)="updateProduct()">
+      Enregistrer les modifications
+    </button>
+
+    <button (click)="selectedProduct = null">
+      Annuler
+    </button>
+  </div>
+}
+
+
+<button (click)="showAddForm = !showAddForm">
+  Ajouter un produit
+</button>
+
+@if (showAddForm) {
+  <div class="edit-form">
+    <h2>Ajouter un produit</h2>
+
+    <label>Nom :</label>
+    <input type="text" [(ngModel)]="newProduct.name">
+
+    <label>Description :</label>
+    <input type="text" [(ngModel)]="newProduct.description">
+
+    <label>Prix :</label>
+    <input type="number" [(ngModel)]="newProduct.price">
+
+    <label>Quantité :</label>
+    <input type="number" [(ngModel)]="newProduct.quantity">
+
+    <button (click)="addProduct()">
+      Enregistrer
+    </button>
+
+    <button (click)="showAddForm = false">
+      Annuler
+    </button>
+  </div>
+}
+<div class="sort-box">
+  <label>Trier par prix :</label>
+
+  <select [(ngModel)]="sortOrder">
+    <option value="">Ordre normal</option>
+    <option value="asc">Prix croissant</option>
+    <option value="desc">Prix décroissant</option>
+  </select>
+</div>

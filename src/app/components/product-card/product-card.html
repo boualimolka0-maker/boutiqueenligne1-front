@@ -1,0 +1,16 @@
+<div class="product-card">
+  <h3>{{ product.name }}</h3>
+  <p>{{ product.description }}</p>
+<p [ngStyle]="{'color': product.price > 1000 ? 'red' : 'green'}">
+  Prix : {{ product.price }} DT
+</p>
+  <p>Quantité : {{ product.quantity }}</p>
+  <p
+  [ngClass]="product.quantity > 0 ? 'in-stock' : 'out-of-stock'">
+  {{ product.quantity > 0 ? 'En stock' : 'Rupture de stock' }}
+</p>
+  <p>Catégorie : {{ product.category?.name || 'Non définie' }}</p>
+
+  <button (click)="edit.emit(product)">Modifier</button>
+  <button (click)="delete.emit(product.id!)">Supprimer</button>
+</div>
